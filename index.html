@@ -34,4 +34,1982 @@
     }
   </script>
   <style>
-    *
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #090A0F;
+      color: #E2E8F0;
+      font-family: 'Rajdhani', sans-serif;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(124, 77, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.1) 0%, transparent 45%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+    .glass-card {
+      background: rgba(16, 19, 30, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(0, 229, 255, 0.04);
+    }
+    .glass-card-violet {
+      background: rgba(18, 16, 33, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(124, 77, 255, 0.28);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(124, 77, 255, 0.06);
+    }
+    .neon-glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1B2032;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid rgba(0, 229, 255, 0.15);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #00E5FF;
+      cursor: pointer;
+      box-shadow: 0 0 12px #00E5FF;
+      border: 2px solid #090A0F;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.2);
+    }
+    input[type="range"].violet-slider::-webkit-slider-thumb {
+      background: #7C4DFF;
+      box-shadow: 0 0 12px #7C4DFF;
+    }
+    .tactical-grid {
+      background-color: #07080C;
+      background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.09) 1px, transparent 1px),
+        radial-gradient(circle, rgba(124, 77, 255, 0.15) 0%, transparent 70%);
+      background-size: 20px 20px, 20px 20px, 100% 100%;
+    }
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #090A0F;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #272E45;
+      border-radius: 4px;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .engine-pulse {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(0, 229, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen select-none">
+
+  <!-- GLOBAL SCREEN CROSSHAIR OVERLAY -->
+  <div id="globalCrosshairOverlay" class="fixed inset-0 pointer-events-none z-50 hidden items-center justify-center">
+    <svg id="globalCrosshairSvg" width="120" height="120" viewBox="0 0 120 120"></svg>
+  </div>
+
+  <!-- HEADER BAR -->
+  <header class="sticky top-0 z-30 bg-[#090A0F]/90 backdrop-blur-md border-b border-cyanNeon/20 px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyanNeon to-violetNeon flex items-center justify-center shadow-lg shadow-cyanNeon/20 shrink-0">
+        <svg class="w-5 h-5 text-[#090A0F]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <h1 class="font-display font-black text-sm sm:text-base tracking-wider text-white leading-none truncate">NEBULA <span class="text-cyanNeon">TOUCH PRO</span></h1>
+        <p class="text-[10px] font-mono text-slate-400 tracking-widest mt-0.5 truncate">GAME LAUNCHER &amp; CALIBRATOR</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnInstallApp" onclick="triggerInstallApp()" class="px-2.5 py-1 rounded-lg bg-violetNeon/20 hover:bg-violetNeon text-violetNeon hover:text-white border border-violetNeon/50 font-mono text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>INSTALAR</span>
+      </button>
+
+      <button onclick="resetAllSettings()" title="Restaurar valores de fábrica" class="p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 hover:text-cyanNeon hover:border-cyanNeon/50 transition-all">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+        </svg>
+      </button>
+
+      <div id="headerStatusBadge" class="px-2 py-1 rounded-full text-[10px] font-mono font-semibold border border-slate-700 bg-slate-900/90 text-slate-400 flex items-center gap-1 transition-all">
+        <span id="headerStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        <span id="headerStatusText">STANDBY</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- INSTALL GUIDE MODAL -->
+  <div id="installHelpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-cyanNeon/40">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-sm font-bold text-cyanNeon uppercase">Instalar en Pantalla de Inicio</h3>
+        <button onclick="closeInstallModal()" class="text-slate-400 hover:text-white font-mono text-sm">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+        <p>Para instalar <strong class="text-white">NEBULA TOUCH PRO</strong> como aplicación independiente en Android:</p>
+        <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+          <li>Toca el menú de los <strong class="text-white">3 puntos (⋮)</strong> arriba a la derecha en Chrome.</li>
+          <li>Selecciona <strong class="text-violetNeon">"Instalar aplicación"</strong> o <strong class="text-violetNeon">"Agregar a la pantalla principal"</strong>.</li>
+        </ol>
+        <div class="p-2.5 rounded-xl bg-[#090A0F] border border-slate-800 text-[11px] text-slate-400">
+          Si deseas el <strong class="text-emeraldNeon">APK nativo</strong> con botón flotante sobre el juego, compila los 7 archivos desde la pestaña <strong class="text-white">Exportar APK</strong>.
+        </div>
+      </div>
+      <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-cyanNeon text-[#090A0F] font-display font-bold text-xs tracking-wider">ENTENDIDO</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 1: PANEL                                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel" class="tab-panel active space-y-4">
+      
+      <div id="masterEngineCard" class="glass-card rounded-2xl p-4 transition-all duration-300 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-cyanNeon">Núcleo de Respuesta Táctil</span>
+            <h2 id="engineTitle" class="font-display text-xl font-bold text-slate-300 mt-0.5">EN ESPERA</h2>
+            <p id="engineSubtitle" class="text-xs text-slate-400 mt-0.5">Activa el motor antes de iniciar Free Fire</p>
+          </div>
+          <button id="btnMasterToggle" onclick="toggleMasterEngine()" class="w-16 h-16 rounded-2xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center transition-all duration-300 active:scale-95">
+            <svg id="powerIcon" class="w-8 h-8 text-slate-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FREE FIRE DIRECT LAUNCHER CARD -->
+      <div class="glass-card-violet rounded-2xl p-4 space-y-3 border border-amberNeon/30">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-amberNeon">Game Booster Launcher</span>
+            <h3 class="font-display text-sm font-bold text-white">Ingresar a Free Fire</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-amberNeon/15 text-amberNeon border border-amberNeon/30 font-mono text-[10px]">DIRECT INTENT</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="launchFreeFire('standard')" class="p-3 rounded-xl bg-gradient-to-br from-[#141829] to-[#0B0D17] border border-cyanNeon/40 hover:border-cyanNeon flex items-center gap-2.5 text-left transition-all active:scale-95 group">
+            <div class="w-9 h-9 rounded-lg bg-cyanNeon/15 border border-cyanNeon/40 flex items-center justify-center shrink-0 group-hover:bg-cyanNeon group-hover:text-[#090A0F] text-cyanNeon transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-display font-bold text-white truncate">FREE FIRE</div>
+              <div class="text-[10px] font-mono text-cyanNeon truncate">Edición Normal</div>
+            </div>
+          </button>
+
+          <button onclick="launchFreeFire('max')" class="p-3 rounded-xl bg-gradient-to-br from-[#1C1429] to-[#0B0D17] border border-violetNeon/40 hover:border-violetNeon flex items-center gap-2.5 text-left transition-all active:scale-95 group">
+            <div class="w-9 h-9 rounded-lg bg-violetNeon/15 border border-violetNeon/40 flex items-center justify-center shrink-0 group-hover:bg-violetNeon group-hover:text-white text-violetNeon transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-display font-bold text-white truncate">FREE FIRE MAX</div>
+              <div class="text-[10px] font-mono text-violetNeon truncate">Ultra HD • Firelink</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry Circular Gauges -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-xs font-bold tracking-wider uppercase text-cyanNeon">Telemetría en Tiempo Real</h3>
+          <div class="flex gap-1 bg-[#090A0F] p-1 rounded-lg border border-slate-800">
+            <button onclick="setRefreshRate(60)" id="hz-60" class="hz-btn px-2 py-0.5 rounded text-xs font-mono font-bold transition-all">60Hz</button>
+            <button onclick="setRefreshRate(90)" id="hz-90" class="hz-btn px-2 py-0.5 rounded text-xs font-mono font-bold transition-all">90Hz</button>
+            <button onclick="setRefreshRate(120)" id="hz-120" class="hz-btn px-2 py-0.5 rounded text-xs font-mono font-bold transition-all">120Hz</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#090A0F]/80 rounded-xl p-2.5 border border-slate-800/80 flex flex-col items-center">
+            <div class="relative w-16 h-16 flex items-center justify-center">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" stroke="#1E293B" stroke-width="5" fill="none"/>
+                <circle id="gaugeHzCircle" cx="32" cy="32" r="26" stroke="#00E5FF" stroke-width="5" fill="none" stroke-dasharray="163.36" stroke-dashoffset="40" stroke-linecap="round" class="transition-all duration-500"/>
+              </svg>
+              <span id="gaugeHzVal" class="absolute font-mono text-xs font-bold text-white">120Hz</span>
+            </div>
+            <span class="text-[11px] text-slate-400 mt-1 font-semibold">Refresco</span>
+          </div>
+
+          <div class="bg-[#090A0F]/80 rounded-xl p-2.5 border border-slate-800/80 flex flex-col items-center">
+            <div class="relative w-16 h-16 flex items-center justify-center">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" stroke="#1E293B" stroke-width="5" fill="none"/>
+                <circle id="gaugeLatCircle" cx="32" cy="32" r="26" stroke="#7C4DFF" stroke-width="5" fill="none" stroke-dasharray="163.36" stroke-dashoffset="110" stroke-linecap="round" class="transition-all duration-500"/>
+              </svg>
+              <span id="gaugeLatVal" class="absolute font-mono text-xs font-bold text-white">4.1ms</span>
+            </div>
+            <span class="text-[11px] text-slate-400 mt-1 font-semibold">Latencia</span>
+          </div>
+
+          <div class="bg-[#090A0F]/80 rounded-xl p-2.5 border border-slate-800/80 flex flex-col items-center">
+            <div class="relative w-16 h-16 flex items-center justify-center">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" stroke="#1E293B" stroke-width="5" fill="none"/>
+                <circle id="gaugeTempCircle" cx="32" cy="32" r="26" stroke="#00E676" stroke-width="5" fill="none" stroke-dasharray="163.36" stroke-dashoffset="95" stroke-linecap="round" class="transition-all duration-500"/>
+              </svg>
+              <span id="gaugeTempVal" class="absolute font-mono text-xs font-bold text-white">36°C</span>
+            </div>
+            <span class="text-[11px] text-slate-400 mt-1 font-semibold">Térmica</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Profiles -->
+      <div class="glass-card-violet rounded-2xl p-4">
+        <h3 class="font-display text-xs font-bold tracking-wider uppercase text-violetNeon mb-2.5">Perfiles Táctiles Pre-Calibrados</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="applyProfile('onetap')" id="prof-onetap" class="profile-btn text-left p-2.5 rounded-xl bg-[#090A0F]/90 border border-slate-800 hover:border-cyanNeon/60 transition-all">
+            <div class="text-xs font-bold text-white">Levantamiento One-Tap</div>
+            <div class="text-[10px] font-mono text-cyanNeon">Headshot • Alta Respuesta</div>
+          </button>
+          <button onclick="applyProfile('gloo')" id="prof-gloo" class="profile-btn text-left p-2.5 rounded-xl bg-[#090A0F]/90 border border-slate-800 hover:border-cyanNeon/60 transition-all">
+            <div class="text-xs font-bold text-white">Pared Gloo 360°</div>
+            <div class="text-[10px] font-mono text-violetNeon">Giro Ultra Rápido</div>
+          </button>
+          <button onclick="applyProfile('sniper')" id="prof-sniper" class="profile-btn text-left p-2.5 rounded-xl bg-[#090A0F]/90 border border-slate-800 hover:border-cyanNeon/60 transition-all">
+            <div class="text-xs font-bold text-white">Sniper Rápido</div>
+            <div class="text-[10px] font-mono text-emeraldNeon">Precisión AWM / M82B</div>
+          </button>
+          <button onclick="applyProfile('custom')" id="prof-custom" class="profile-btn text-left p-2.5 rounded-xl bg-[#090A0F]/90 border border-slate-800 hover:border-cyanNeon/60 transition-all">
+            <div class="text-xs font-bold text-white">Personalizado</div>
+            <div class="text-[10px] font-mono text-slate-400">Ajuste Manual Guardado</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sensitivity Sliders (0 - 200) -->
+      <div class="glass-card rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xs font-bold tracking-wider uppercase text-cyanNeon">Matriz de Sensibilidad (0 - 200)</h3>
+          <span id="activeProfileTag" class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/30">PERSONALIZADO</span>
+        </div>
+
+        <div id="sensitivitySlidersContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- Automatic DPI Calculator -->
+      <div class="glass-card-violet rounded-2xl p-4">
+        <h3 class="font-display text-xs font-bold tracking-wider uppercase text-violetNeon mb-2">Calculador DPI (Ancho Mínimo Android)</h3>
+        <div class="flex items-center gap-3">
+          <div class="flex-1">
+            <label class="block text-[11px] text-slate-400 mb-1">Ancho de pantalla nativo (px)</label>
+            <input type="number" id="screenWidthInput" value="1080" min="480" max="2160" oninput="calculateDPI()" class="w-full bg-[#090A0F] border border-slate-700 focus:border-violetNeon rounded-lg px-3 py-2 text-sm font-mono text-white outline-none">
+          </div>
+          <div class="flex-1 bg-[#090A0F]/90 border border-violetNeon/40 rounded-xl p-2.5 text-center">
+            <span class="block text-[10px] font-mono text-slate-400">DPI RECOMENDADO</span>
+            <span id="recommendedDpiOutput" class="font-display text-xl font-black text-cyanNeon">582 dp</span>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">Configúralo en <span class="text-slate-200 font-semibold">Opciones de desarrollador &gt; Ancho más pequeño</span> sin riesgo de reinicio.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 2: MACROS X/Y                                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-macros" class="tab-panel space-y-4">
+      
+      <div class="glass-card rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-sm font-bold tracking-wider uppercase text-cyanNeon">Parámetros de Vector X/Y</h2>
+          <span class="text-[10px] font-mono text-slate-400">ACCESSIBILITY GESTURE</span>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Sensibilidad Eje X (Curvatura)</span>
+            <input type="number" id="num-macroX" min="1" max="100" class="w-14 bg-[#090A0F] border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-cyanNeon text-xs">
+          </div>
+          <input type="range" id="rng-macroX" min="1" max="100">
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Sensibilidad Eje Y (Impulso Vertical)</span>
+            <input type="number" id="num-macroY" min="1" max="100" class="w-14 bg-[#090A0F] border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-cyanNeon text-xs">
+          </div>
+          <input type="range" id="rng-macroY" min="1" max="100">
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Distancia de Deslizamiento (px)</span>
+            <input type="number" id="num-swipeDist" min="100" max="800" class="w-16 bg-[#090A0F] border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-violetNeon text-xs">
+          </div>
+          <input type="range" id="rng-swipeDist" min="100" max="800" class="violet-slider">
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Velocidad de Ejecución (ms)</span>
+            <input type="number" id="num-swipeSpeed" min="10" max="150" class="w-16 bg-[#090A0F] border border-slate-700 rounded px-1.5 py-0.5 text-right font-mono text-violetNeon text-xs">
+          </div>
+          <input type="range" id="rng-swipeSpeed" min="10" max="150" class="violet-slider">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-300 font-semibold">Botón (px)</span>
+              <input type="number" id="num-btnSize" min="36" max="96" class="w-12 bg-[#090A0F] border border-slate-700 rounded px-1 py-0.5 text-right font-mono text-cyanNeon text-xs">
+            </div>
+            <input type="range" id="rng-btnSize" min="36" max="96">
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-300 font-semibold">Opacidad (%)</span>
+              <input type="number" id="num-btnOpacity" min="20" max="100" class="w-12 bg-[#090A0F] border border-slate-700 rounded px-1 py-0.5 text-right font-mono text-cyanNeon text-xs">
+            </div>
+            <input type="range" id="rng-btnOpacity" min="20" max="100">
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE TOUCH SIMULATOR -->
+      <div class="glass-card-violet rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-xs font-bold tracking-wider uppercase text-violetNeon">Simulador Táctil en Vivo</h3>
+            <p class="text-[11px] text-slate-400">Desliza el dedo o pulsa el botón flotante para simular el trazo</p>
+          </div>
+          <button onclick="clearTouchCanvas()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:border-cyanNeon">LIMPIAR</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 bg-[#090A0F] p-2 rounded-xl border border-slate-800 text-center font-mono">
+          <div>
+            <span class="block text-[10px] text-slate-500">DISTANCIA</span>
+            <span id="simLiveDist" class="text-xs font-bold text-cyanNeon">0 px</span>
+          </div>
+          <div>
+            <span class="block text-[10px] text-slate-500">TIEMPO</span>
+            <span id="simLiveTime" class="text-xs font-bold text-violetNeon">0 ms</span>
+          </div>
+          <div>
+            <span class="block text-[10px] text-slate-500">VELOCIDAD</span>
+            <span id="simLiveVel" class="text-xs font-bold text-emeraldNeon">0.0 px/ms</span>
+          </div>
+        </div>
+
+        <div id="canvasWrapper" class="relative w-full h-64 rounded-xl overflow-hidden border border-cyanNeon/30 bg-[#06070B] touch-none">
+          <canvas id="touchSimCanvas" class="w-full h-full block"></canvas>
+          
+          <div id="simFloatingBtn" 
+               style="width: 58px; height: 58px; right: 20px; bottom: 20px;"
+               class="absolute rounded-full bg-gradient-to-tr from-cyanNeon to-violetNeon p-[2px] shadow-lg shadow-cyanNeon/40 cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10">
+            <div class="w-full h-full rounded-full bg-[#090A0F]/90 flex flex-col items-center justify-center pointer-events-none">
+              <svg class="w-5 h-5 text-cyanNeon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+              </svg>
+              <span class="text-[8px] font-mono font-bold text-white leading-none mt-0.5">FIRE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 3: MIRA HUD                                                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-hud" class="tab-panel space-y-4">
+      
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-sm font-bold tracking-wider uppercase text-cyanNeon">Vista Previa Táctica HUD</h2>
+          <button id="btnToggleOverlay" onclick="toggleGlobalCrosshair()" class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-cyanNeon text-[#090A0F] shadow-md shadow-cyanNeon/30 transition-all active:scale-95">
+            ACTIVAR EN PANTALLA
+          </button>
+        </div>
+
+        <div class="tactical-grid w-full h-52 rounded-xl border border-cyanNeon/30 relative flex items-center justify-center overflow-hidden">
+          <span class="absolute top-2 left-2.5 text-[10px] font-mono text-cyanNeon/60">FOV 90° // RENDER 1:1</span>
+          <span class="absolute bottom-2 right-2.5 text-[10px] font-mono text-violetNeon/70">CENTER LOCKED</span>
+          <svg id="previewCrosshairSvg" width="140" height="140" viewBox="0 0 140 140"></svg>
+        </div>
+      </div>
+
+      <div class="glass-card-violet rounded-2xl p-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Forma de Retícula</label>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button onclick="setCrosshairShape('dot')" data-shape="dot" class="shape-btn py-2 rounded-lg bg-[#090A0F] border border-slate-700 text-[11px] font-bold text-slate-300">Punto</button>
+            <button onclick="setCrosshairShape('cross')" data-shape="cross" class="shape-btn py-2 rounded-lg bg-[#090A0F] border border-slate-700 text-[11px] font-bold text-slate-300">Cruz</button>
+            <button onclick="setCrosshairShape('circle')" data-shape="circle" class="shape-btn py-2 rounded-lg bg-[#090A0F] border border-slate-700 text-[11px] font-bold text-slate-300">Círculo</button>
+            <button onclick="setCrosshairShape('crossdot')" data-shape="crossdot" class="shape-btn py-2 rounded-lg bg-[#090A0F] border border-slate-700 text-[11px] font-bold text-slate-300">Cruz+P</button>
+            <button onclick="setCrosshairShape('diamond')" data-shape="diamond" class="shape-btn py-2 rounded-lg bg-[#090A0F] border border-slate-700 text-[11px] font-bold text-slate-300">Diamante</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Color Neón HUD</label>
+          <div class="flex items-center gap-3">
+            <button onclick="setCrosshairColor('#00E5FF')" data-color="#00E5FF" class="color-swatch w-8 h-8 rounded-full bg-[#00E5FF] border-2 border-white shadow-md transition-transform"></button>
+            <button onclick="setCrosshairColor('#7C4DFF')" data-color="#7C4DFF" class="color-swatch w-8 h-8 rounded-full bg-[#7C4DFF] border-2 border-transparent transition-transform"></button>
+            <button onclick="setCrosshairColor('#00E676')" data-color="#00E676" class="color-swatch w-8 h-8 rounded-full bg-[#00E676] border-2 border-transparent transition-transform"></button>
+            <button onclick="setCrosshairColor('#FF1744')" data-color="#FF1744" class="color-swatch w-8 h-8 rounded-full bg-[#FF1744] border-2 border-transparent transition-transform"></button>
+            <button onclick="setCrosshairColor('#FFEA00')" data-color="#FFEA00" class="color-swatch w-8 h-8 rounded-full bg-[#FFEA00] border-2 border-transparent transition-transform"></button>
+            <input type="color" id="customCrosshairColor" onchange="setCrosshairColor(this.value)" class="w-8 h-8 rounded-full bg-transparent border-0 cursor-pointer">
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Grosor de Línea</span>
+              <span id="val-chThickness" class="font-mono text-cyanNeon">2 px</span>
+            </div>
+            <input type="range" id="rng-chThickness" min="1" max="8" value="2">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Tamaño de Mira</span>
+              <span id="val-chSize" class="font-mono text-cyanNeon">26 px</span>
+            </div>
+            <input type="range" id="rng-chSize" min="8" max="60" value="26">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">Opacidad</span>
+              <span id="val-chOpacity" class="font-mono text-cyanNeon">90%</span>
+            </div>
+            <input type="range" id="rng-chOpacity" min="20" max="100" value="90">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 4: EXPORTAR APK                                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-export" class="tab-panel space-y-4">
+      
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-sm font-bold tracking-wider uppercase text-cyanNeon">Compilar APK Nativo sin PC</h2>
+          <span class="px-2 py-0.5 rounded bg-emeraldNeon/15 text-emeraldNeon border border-emeraldNeon/30 font-mono text-[10px]">SDK 34 • FREE FIRE LAUNCHER</span>
+        </div>
+        <div class="space-y-2 text-xs text-slate-300">
+          <div class="flex gap-2.5 items-start bg-[#090A0F]/80 p-2.5 rounded-xl border border-slate-800">
+            <span class="w-5 h-5 rounded-full bg-cyanNeon text-[#090A0F] font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p><strong class="text-white">Crea un repositorio en GitHub:</strong> Entra a <span class="font-mono text-cyanNeon">github.com</span> desde tu teléfono, crea el repositorio <span class="font-mono text-violetNeon">NebulaTouchPro</span> y sube la base Gradle.</p>
+          </div>
+          <div class="flex gap-2.5 items-start bg-[#090A0F]/80 p-2.5 rounded-xl border border-slate-800">
+            <span class="w-5 h-5 rounded-full bg-cyanNeon text-[#090A0F] font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p><strong class="text-white">Copia los 7 archivos inyectados:</strong> Incluye lanzamiento directo a <span class="text-amberNeon font-semibold">Free Fire / FF MAX</span> y tus parámetros (<span id="summaryExportParams" class="font-mono text-violetNeon">Y: 380px | 35ms</span>).</p>
+          </div>
+          <div class="flex gap-2.5 items-start bg-[#090A0F]/80 p-2.5 rounded-xl border border-slate-800">
+            <span class="w-5 h-5 rounded-full bg-cyanNeon text-[#090A0F] font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p><strong class="text-white">Descarga e instala el APK:</strong> Ve a <span class="font-mono text-emeraldNeon">Actions</span> en GitHub, descarga <span class="font-mono text-white">app-debug.apk</span> en <span class="font-semibold">Artifacts</span> e instálalo en tu Android.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="codeFilesContainer" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FIXED BOTTOM NAVIGATION BAR (4 TABS) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#090A0F]/95 backdrop-blur-xl border-t border-cyanNeon/25 px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+      <button onclick="switchTab('panel')" id="nav-panel" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-cyanNeon bg-cyanNeon/10 transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">Panel</span>
+      </button>
+
+      <button onclick="switchTab('macros')" id="nav-macros" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">Macros X/Y</span>
+      </button>
+
+      <button onclick="switchTab('hud')" id="nav-hud" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/>
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">Mira HUD</span>
+      </button>
+
+      <button onclick="switchTab('export')" id="nav-export" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition-all">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">Exportar APK</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-cyanNeon text-[#090A0F] font-mono text-xs font-bold shadow-lg shadow-cyanNeon/40 opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]">
+    Copiado al portapapeles
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. PWA MANIFEST & SERVICE WORKER REGISTRATION
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function initPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#090A0F"/><path d="M280 64L112 296h136l-24 152 176-232H264z" fill="#00E5FF"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+      const manifest = {
+        name: 'NEBULA TOUCH PRO',
+        short_name: 'NebulaTouch',
+        description: 'Panel de calibración táctil y lanzador Free Fire',
+        start_url: window.location.href,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#090A0F',
+        theme_color: '#090A0F',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) {
+        btn.classList.add('animate-pulse', 'bg-cyanNeon', 'text-[#090A0F]');
+      }
+    });
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            showToast('Instalando NEBULA TOUCH PRO...');
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        document.getElementById('installHelpModal').classList.remove('hidden');
+        document.getElementById('installHelpModal').classList.add('flex');
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installHelpModal').classList.add('hidden');
+      document.getElementById('installHelpModal').classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 1. FREE FIRE DIRECT LAUNCHER
+    // =========================================================================
+    function launchFreeFire(edition) {
+      const pkg = edition === 'max' ? 'com.dts.freefiremax' : 'com.dts.freefireth';
+      const label = edition === 'max' ? 'Free Fire MAX' : 'Free Fire';
+
+      if (!state.engineActive) {
+        state.engineActive = true;
+        saveState();
+        updateEngineUI();
+      }
+
+      showToast(`Iniciando ${label}...`);
+
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        const intentUrl = `intent://#Intent;package=${pkg};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=' + pkg)};end`;
+        window.location.href = intentUrl;
+      } else {
+        setTimeout(() => {
+          showToast(`Abre en Android para lanzar ${pkg}`);
+        }, 700);
+      }
+    }
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'nebula_touch_pro_state_v3';
+
+    const DEFAULT_STATE = {
+      engineActive: false,
+      refreshRate: 120,
+      activeProfile: 'onetap',
+      screenWidth: 1080,
+      sens: {
+        general: 194,
+        redDot: 185,
+        scope2x: 172,
+        scope4x: 158,
+        sniper: 88,
+        camera360: 190
+      },
+      macros: {
+        macroX: 68,
+        macroY: 92,
+        swipeDist: 380,
+        swipeSpeed: 35,
+        btnSize: 58,
+        btnOpacity: 85
+      },
+      hud: {
+        shape: 'crossdot',
+        color: '#00E5FF',
+        thickness: 2,
+        size: 26,
+        opacity: 90,
+        overlayActive: false
+      }
+    };
+
+    const PROFILES = {
+      onetap: { label: 'LEVANTAMIENTO ONE-TAP', sens: { general: 194, redDot: 185, scope2x: 172, scope4x: 158, sniper: 88, camera360: 190 } },
+      gloo:   { label: 'PARED GLOO 360°',       sens: { general: 200, redDot: 180, scope2x: 168, scope4x: 150, sniper: 105, camera360: 200 } },
+      sniper: { label: 'SNIPER RÁPIDO',         sens: { general: 145, redDot: 132, scope2x: 120, scope4x: 110, sniper: 64, camera360: 155 } },
+      custom: { label: 'PERSONALIZADO',         sens: null }
+    };
+
+    let state = loadState();
+    let exportRenderScheduled = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            sens: { ...DEFAULT_STATE.sens, ...(parsed.sens || {}) },
+            macros: { ...DEFAULT_STATE.macros, ...(parsed.macros || {}) },
+            hud: { ...DEFAULT_STATE.hud, ...(parsed.hud || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Error leyendo localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Error guardando localStorage:', e);
+      }
+      scheduleExportRender();
+    }
+
+    function scheduleExportRender() {
+      if (exportRenderScheduled) return;
+      exportRenderScheduled = true;
+      requestAnimationFrame(() => {
+        renderExportFiles();
+        exportRenderScheduled = false;
+      });
+    }
+
+    function resetAllSettings() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      document.getElementById('screenWidthInput').value = state.screenWidth;
+      buildSensitivitySliders();
+      updateProfileButtonsUI();
+      updateEngineUI();
+      calculateDPI();
+      initMacroBindings();
+      initHudBindings();
+      renderExportFiles();
+      showToast('Configuración restaurada');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION TABS
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-cyanNeon', 'bg-cyanNeon/10');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      activeBtn.classList.remove('text-slate-400');
+      activeBtn.classList.add('text-cyanNeon', 'bg-cyanNeon/10');
+
+      if (tabId === 'macros') {
+        requestAnimationFrame(() => {
+          resizeTouchCanvas();
+          clampFloatingButtonInsideWrapper();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. PESTAÑA 1: PANEL
+    // =========================================================================
+    function toggleMasterEngine() {
+      state.engineActive = !state.engineActive;
+      saveState();
+      updateEngineUI();
+      showToast(state.engineActive ? 'MOTOR NEBULA ACTIVADO' : 'MOTOR EN ESPERA');
+    }
+
+    function updateEngineUI() {
+      const card = document.getElementById('masterEngineCard');
+      const title = document.getElementById('engineTitle');
+      const sub = document.getElementById('engineSubtitle');
+      const btn = document.getElementById('btnMasterToggle');
+      const icon = document.getElementById('powerIcon');
+      const badge = document.getElementById('headerStatusBadge');
+      const dot = document.getElementById('headerStatusDot');
+      const badgeText = document.getElementById('headerStatusText');
+
+      if (state.engineActive) {
+        card.classList.add('border-cyanNeon', 'neon-glow-cyan');
+        title.textContent = 'MOTOR ACTIVO';
+        title.className = 'font-display text-xl font-black text-cyanNeon mt-0.5 tracking-wide';
+        sub.textContent = 'Listo para ingresar a Free Fire con respuesta optimizada';
+        btn.className = 'w-16 h-16 rounded-2xl bg-cyanNeon/15 border-2 border-cyanNeon flex items-center justify-center transition-all duration-300 engine-pulse';
+        icon.className = 'w-8 h-8 text-cyanNeon';
+
+        badge.className = 'px-2 py-1 rounded-full text-[10px] font-mono font-bold border border-cyanNeon/50 bg-cyanNeon/15 text-cyanNeon flex items-center gap-1';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-cyanNeon animate-ping';
+        badgeText.textContent = 'ACTIVO';
+      } else {
+        card.classList.remove('border-cyanNeon', 'neon-glow-cyan');
+        title.textContent = 'EN ESPERA';
+        title.className = 'font-display text-xl font-bold text-slate-300 mt-0.5';
+        sub.textContent = 'Activa el motor antes de iniciar Free Fire';
+        btn.className = 'w-16 h-16 rounded-2xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center transition-all duration-300';
+        icon.className = 'w-8 h-8 text-slate-500';
+
+        badge.className = 'px-2 py-1 rounded-full text-[10px] font-mono font-semibold border border-slate-700 bg-slate-900/90 text-slate-400 flex items-center gap-1';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+        badgeText.textContent = 'STANDBY';
+      }
+      updateTelemetryGauges();
+    }
+
+    function setRefreshRate(hz) {
+      state.refreshRate = hz;
+      saveState();
+      updateTelemetryGauges();
+    }
+
+    function updateTelemetryGauges() {
+      const hz = state.refreshRate;
+      document.querySelectorAll('.hz-btn').forEach(b => {
+        b.classList.remove('bg-cyanNeon', 'text-[#090A0F]');
+        b.classList.add('text-slate-400');
+      });
+      const activeHzBtn = document.getElementById(`hz-${hz}`);
+      if (activeHzBtn) {
+        activeHzBtn.classList.remove('text-slate-400');
+        activeHzBtn.classList.add('bg-cyanNeon', 'text-[#090A0F]');
+      }
+
+      const C = 163.36;
+      const hzPercent = hz === 60 ? 0.5 : hz === 90 ? 0.75 : 1.0;
+      document.getElementById('gaugeHzCircle').style.strokeDashoffset = C * (1 - hzPercent);
+      document.getElementById('gaugeHzVal').textContent = `${hz}Hz`;
+
+      const baseLatency = hz === 60 ? 11.4 : hz === 90 ? 7.2 : 4.1;
+      const finalLat = state.engineActive ? (baseLatency * 0.65).toFixed(1) : baseLatency.toFixed(1);
+      const latPercent = Math.max(0.2, 1 - (parseFloat(finalLat) / 15));
+      document.getElementById('gaugeLatCircle').style.strokeDashoffset = C * (1 - latPercent);
+      document.getElementById('gaugeLatVal').textContent = `${finalLat}ms`;
+
+      const temp = state.engineActive ? (hz === 120 ? 38 : 36) : 34;
+      const tempPercent = temp / 55;
+      document.getElementById('gaugeTempCircle').style.strokeDashoffset = C * (1 - tempPercent);
+      document.getElementById('gaugeTempVal').textContent = `${temp}°C`;
+    }
+
+    const SENS_ITEMS = [
+      { key: 'general', label: 'General' },
+      { key: 'redDot', label: 'Punto Rojo' },
+      { key: 'scope2x', label: 'Mira 2X' },
+      { key: 'scope4x', label: 'Mira 4X' },
+      { key: 'sniper', label: 'Francotirador' },
+      { key: 'camera360', label: 'Cámara 360°' }
+    ];
+
+    function buildSensitivitySliders() {
+      const container = document.getElementById('sensitivitySlidersContainer');
+      container.innerHTML = '';
+      SENS_ITEMS.forEach(item => {
+        const val = state.sens[item.key];
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        row.innerHTML = `
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">${item.label}</span>
+            <span id="sensVal-${item.key}" class="font-mono font-bold text-cyanNeon">${val}</span>
+          </div>
+          <input type="range" id="sensRng-${item.key}" min="0" max="200" value="${val}">
+        `;
+        container.appendChild(row);
+
+        const rng = row.querySelector('input');
+        rng.addEventListener('input', (e) => {
+          const v = parseInt(e.target.value, 10);
+          state.sens[item.key] = v;
+          document.getElementById(`sensVal-${item.key}`).textContent = v;
+          state.activeProfile = 'custom';
+          updateProfileButtonsUI();
+          calculateDPI(false);
+          saveState();
+        });
+      });
+    }
+
+    function applyProfile(profileKey) {
+      state.activeProfile = profileKey;
+      const prof = PROFILES[profileKey];
+      if (prof && prof.sens) {
+        state.sens = { ...prof.sens };
+        SENS_ITEMS.forEach(item => {
+          document.getElementById(`sensRng-${item.key}`).value = state.sens[item.key];
+          document.getElementById(`sensVal-${item.key}`).textContent = state.sens[item.key];
+        });
+      }
+      updateProfileButtonsUI();
+      calculateDPI(false);
+      saveState();
+      showToast(`Perfil: ${prof.label}`);
+    }
+
+    function updateProfileButtonsUI() {
+      document.querySelectorAll('.profile-btn').forEach(btn => {
+        btn.classList.remove('border-cyanNeon', 'bg-cyanNeon/10');
+        btn.classList.add('border-slate-800');
+      });
+      const activeBtn = document.getElementById(`prof-${state.activeProfile}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-slate-800');
+        activeBtn.classList.add('border-cyanNeon', 'bg-cyanNeon/10');
+      }
+      document.getElementById('activeProfileTag').textContent = PROFILES[state.activeProfile].label;
+    }
+
+    function calculateDPI(shouldSave = true) {
+      const input = document.getElementById('screenWidthInput');
+      let width = parseInt(input.value, 10);
+      if (isNaN(width) || width < 320) width = 1080;
+      state.screenWidth = width;
+      const avgSens = (state.sens.general + state.sens.redDot) / 2;
+      const dpi = Math.round((width / 2.15) + (avgSens * 0.42));
+      document.getElementById('recommendedDpiOutput').textContent = `${dpi} dp`;
+      if (shouldSave) saveState();
+    }
+
+    // =========================================================================
+    // 5. PESTAÑA 2: MACROS X/Y & LIVE CANVAS
+    // =========================================================================
+    function initMacroBindings() {
+      const bindings = [
+        { key: 'macroX', min: 1, max: 100 },
+        { key: 'macroY', min: 1, max: 100 },
+        { key: 'swipeDist', min: 100, max: 800 },
+        { key: 'swipeSpeed', min: 10, max: 150 },
+        { key: 'btnSize', min: 36, max: 96 },
+        { key: 'btnOpacity', min: 20, max: 100 }
+      ];
+
+      bindings.forEach(b => {
+        const rng = document.getElementById(`rng-${b.key}`);
+        const num = document.getElementById(`num-${b.key}`);
+        rng.value = state.macros[b.key];
+        num.value = state.macros[b.key];
+
+        const syncValue = (rawVal) => {
+          let val = parseInt(rawVal, 10);
+          if (isNaN(val)) val = b.min;
+          val = Math.max(b.min, Math.min(b.max, val));
+          state.macros[b.key] = val;
+          rng.value = val;
+          num.value = val;
+          updateSimFloatingBtnStyle();
+          saveState();
+        };
+
+        rng.oninput = e => syncValue(e.target.value);
+        num.onchange = e => syncValue(e.target.value);
+      });
+      updateSimFloatingBtnStyle();
+    }
+
+    function updateSimFloatingBtnStyle() {
+      const btn = document.getElementById('simFloatingBtn');
+      btn.style.width = `${state.macros.btnSize}px`;
+      btn.style.height = `${state.macros.btnSize}px`;
+      btn.style.opacity = state.macros.btnOpacity / 100;
+      clampFloatingButtonInsideWrapper();
+    }
+
+    function clampFloatingButtonInsideWrapper() {
+      const btn = document.getElementById('simFloatingBtn');
+      const wrap = document.getElementById('canvasWrapper');
+      if (!btn || !wrap || btn.style.left === '') return;
+      const maxLeft = Math.max(4, wrap.clientWidth - btn.offsetWidth - 4);
+      const maxTop = Math.max(4, wrap.clientHeight - btn.offsetHeight - 4);
+      const currentLeft = parseFloat(btn.style.left) || 0;
+      const currentTop = parseFloat(btn.style.top) || 0;
+      btn.style.left = `${Math.max(4, Math.min(maxLeft, currentLeft))}px`;
+      btn.style.top = `${Math.max(4, Math.min(maxTop, currentTop))}px`;
+    }
+
+    const canvas = document.getElementById('touchSimCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let tracePoints = [];
+    let strokeStartTime = 0;
+    let macroAnimFrame = null;
+
+    function resizeTouchCanvas() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        renderTrace();
+      }
+    }
+
+    function drawCanvasGrid() {
+      if (!canvas.width || !canvas.height) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.07)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+    }
+
+    function clearTouchCanvas() {
+      if (macroAnimFrame) cancelAnimationFrame(macroAnimFrame);
+      tracePoints = [];
+      drawCanvasGrid();
+      document.getElementById('simLiveDist').textContent = '0 px';
+      document.getElementById('simLiveTime').textContent = '0 ms';
+      document.getElementById('simLiveVel').textContent = '0.0 px/ms';
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function renderTrace() {
+      drawCanvasGrid();
+      if (tracePoints.length < 2) return;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = '#00E5FF';
+
+      for (let i = 1; i < tracePoints.length; i++) {
+        const p0 = tracePoints[i - 1];
+        const p1 = tracePoints[i];
+        const ratio = i / tracePoints.length;
+        ctx.strokeStyle = ratio > 0.5 ? '#00E5FF' : '#7C4DFF';
+        ctx.lineWidth = 2 + ratio * 3.5;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+
+      const start = tracePoints[0];
+      const end = tracePoints[tracePoints.length - 1];
+      ctx.fillStyle = '#7C4DFF';
+      ctx.beginPath(); ctx.arc(start.x, start.y, 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#00E5FF';
+      ctx.beginPath(); ctx.arc(end.x, end.y, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function updateLiveMetrics() {
+      if (tracePoints.length < 2) return;
+      let totalDist = 0;
+      for (let i = 1; i < tracePoints.length; i++) {
+        const dx = tracePoints[i].x - tracePoints[i - 1].x;
+        const dy = tracePoints[i].y - tracePoints[i - 1].y;
+        totalDist += Math.hypot(dx, dy);
+      }
+      const elapsed = Math.max(1, Math.round(performance.now() - strokeStartTime));
+      const vel = (totalDist / elapsed).toFixed(2);
+      document.getElementById('simLiveDist').textContent = `${Math.round(totalDist)} px`;
+      document.getElementById('simLiveTime').textContent = `${elapsed} ms`;
+      document.getElementById('simLiveVel').textContent = `${vel} px/ms`;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (macroAnimFrame) cancelAnimationFrame(macroAnimFrame);
+      isDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      strokeStartTime = performance.now();
+      tracePoints = [getCanvasCoords(e)];
+      renderTrace();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      tracePoints.push(getCanvasCoords(e));
+      renderTrace();
+      updateLiveMetrics();
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    const simBtn = document.getElementById('simFloatingBtn');
+    let btnDragging = false;
+    let btnMoved = false;
+    let dragStartClient = { x: 0, y: 0 };
+    let dragOffset = { x: 0, y: 0 };
+
+    simBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      btnDragging = true;
+      btnMoved = false;
+      dragStartClient = { x: e.clientX, y: e.clientY };
+      const btnRect = simBtn.getBoundingClientRect();
+      dragOffset.x = e.clientX - btnRect.left;
+      dragOffset.y = e.clientY - btnRect.top;
+      simBtn.setPointerCapture(e.pointerId);
+    });
+
+    simBtn.addEventListener('pointermove', (e) => {
+      if (!btnDragging) return;
+      const moveDist = Math.hypot(e.clientX - dragStartClient.x, e.clientY - dragStartClient.y);
+      if (moveDist > 6) {
+        btnMoved = true;
+        const wrapRect = document.getElementById('canvasWrapper').getBoundingClientRect();
+        let newLeft = e.clientX - wrapRect.left - dragOffset.x;
+        let newTop = e.clientY - wrapRect.top - dragOffset.y;
+
+        newLeft = Math.max(4, Math.min(wrapRect.width - simBtn.offsetWidth - 4, newLeft));
+        newTop = Math.max(4, Math.min(wrapRect.height - simBtn.offsetHeight - 4, newTop));
+
+        simBtn.style.right = 'auto';
+        simBtn.style.bottom = 'auto';
+        simBtn.style.left = `${newLeft}px`;
+        simBtn.style.top = `${newTop}px`;
+      }
+    });
+
+    simBtn.addEventListener('pointerup', (e) => {
+      if (!btnDragging) return;
+      btnDragging = false;
+      if (simBtn.hasPointerCapture(e.pointerId)) {
+        simBtn.releasePointerCapture(e.pointerId);
+      }
+      if (!btnMoved) {
+        triggerAnimatedMacroSwipe();
+      }
+    });
+
+    function triggerAnimatedMacroSwipe() {
+      if (macroAnimFrame) cancelAnimationFrame(macroAnimFrame);
+      if (!canvas.width || !canvas.height) resizeTouchCanvas();
+
+      const targetDistPx = state.macros.swipeDist;
+      const durationMs = state.macros.swipeSpeed;
+      const yBoost = 0.7 + (state.macros.macroY / 100) * 0.45;
+      const effectiveDist = Math.min(800, Math.round(targetDistPx * yBoost));
+
+      const visualDist = Math.min(canvas.height - 34, Math.max(55, (effectiveDist / 850) * (canvas.height - 28)));
+      const startX = canvas.width * 0.45;
+      const startY = canvas.height - 18;
+      const curveX = (state.macros.macroX - 50) * 0.55;
+
+      const startTime = performance.now();
+      tracePoints = [{ x: startX, y: startY }];
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const currX = startX + Math.sin(ease * Math.PI) * curveX;
+        const currY = startY - ease * visualDist;
+
+        tracePoints.push({ x: currX, y: currY });
+        renderTrace();
+
+        document.getElementById('simLiveDist').textContent = `${Math.round(effectiveDist * ease)} px`;
+        document.getElementById('simLiveTime').textContent = `${Math.round(durationMs * progress)} ms`;
+        document.getElementById('simLiveVel').textContent = `${(effectiveDist / durationMs).toFixed(2)} px/ms`;
+
+        if (progress < 1) {
+          macroAnimFrame = requestAnimationFrame(step);
+        } else {
+          macroAnimFrame = null;
+        }
+      }
+      macroAnimFrame = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // 6. PESTAÑA 3: MIRA HUD
+    // =========================================================================
+    function initHudBindings() {
+      const tRng = document.getElementById('rng-chThickness');
+      const sRng = document.getElementById('rng-chSize');
+      const oRng = document.getElementById('rng-chOpacity');
+
+      tRng.value = state.hud.thickness;
+      sRng.value = state.hud.size;
+      oRng.value = state.hud.opacity;
+      document.getElementById('customCrosshairColor').value = state.hud.color;
+
+      tRng.oninput = e => {
+        state.hud.thickness = parseInt(e.target.value, 10);
+        updateCrosshairUI();
+        saveState();
+      };
+      sRng.oninput = e => {
+        state.hud.size = parseInt(e.target.value, 10);
+        updateCrosshairUI();
+        saveState();
+      };
+      oRng.oninput = e => {
+        state.hud.opacity = parseInt(e.target.value, 10);
+        updateCrosshairUI();
+        saveState();
+      };
+
+      updateCrosshairUI();
+    }
+
+    function setCrosshairShape(shape) {
+      state.hud.shape = shape;
+      updateCrosshairUI();
+      saveState();
+    }
+
+    function setCrosshairColor(color) {
+      state.hud.color = color.toUpperCase();
+      document.getElementById('customCrosshairColor').value = state.hud.color;
+      updateCrosshairUI();
+      saveState();
+    }
+
+    function toggleGlobalCrosshair() {
+      state.hud.overlayActive = !state.hud.overlayActive;
+      updateCrosshairUI();
+      saveState();
+      showToast(state.hud.overlayActive ? 'Mira HUD superpuesta en pantalla' : 'Mira HUD oculta');
+    }
+
+    function buildCrosshairSVGInner(cx, cy) {
+      const { shape, color, thickness, size } = state.hud;
+      const half = size / 2;
+      const gap = Math.max(3, size * 0.18);
+      let svg = `<g stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" fill="none">`;
+
+      if (shape === 'dot') {
+        svg += `<circle cx="${cx}" cy="${cy}" r="${Math.max(2, thickness * 1.3)}" fill="${color}" stroke="none"/>`;
+      } else if (shape === 'cross') {
+        svg += `
+          <line x1="${cx - half}" y1="${cy}" x2="${cx - gap}" y2="${cy}"/>
+          <line x1="${cx + gap}" y1="${cy}" x2="${cx + half}" y2="${cy}"/>
+          <line x1="${cx}" y1="${cy - half}" x2="${cx}" y2="${cy - gap}"/>
+          <line x1="${cx}" y1="${cy + gap}" x2="${cx}" y2="${cy + half}"/>
+        `;
+      } else if (shape === 'circle') {
+        svg += `<circle cx="${cx}" cy="${cy}" r="${half}"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, thickness * 0.8)}" fill="${color}" stroke="none"/>`;
+      } else if (shape === 'crossdot') {
+        svg += `
+          <line x1="${cx - half}" y1="${cy}" x2="${cx - gap}" y2="${cy}"/>
+          <line x1="${cx + gap}" y1="${cy}" x2="${cx + half}" y2="${cy}"/>
+          <line x1="${cx}" y1="${cy - half}" x2="${cx}" y2="${cy - gap}"/>
+          <line x1="${cx}" y1="${cy + gap}" x2="${cx}" y2="${cy + half}"/>
+          <circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, thickness * 0.9)}" fill="${color}" stroke="none"/>
+        `;
+      } else if (shape === 'diamond') {
+        svg += `<polygon points="${cx},${cy - half} ${cx + half},${cy} ${cx},${cy + half} ${cx - half},${cy}"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${Math.max(1.5, thickness * 0.8)}" fill="${color}" stroke="none"/>`;
+      }
+      svg += `</g>`;
+      return svg;
+    }
+
+    function updateCrosshairUI() {
+      document.getElementById('val-chThickness').textContent = `${state.hud.thickness} px`;
+      document.getElementById('val-chSize').textContent = `${state.hud.size} px`;
+      document.getElementById('val-chOpacity').textContent = `${state.hud.opacity}%`;
+
+      document.querySelectorAll('.shape-btn').forEach(btn => {
+        if (btn.dataset.shape === state.hud.shape) {
+          btn.classList.add('border-cyanNeon', 'text-cyanNeon', 'bg-cyanNeon/10');
+          btn.classList.remove('border-slate-700', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-cyanNeon', 'text-cyanNeon', 'bg-cyanNeon/10');
+          btn.classList.add('border-slate-700', 'text-slate-300');
+        }
+      });
+
+      document.querySelectorAll('.color-swatch').forEach(swatch => {
+        if (swatch.dataset.color === state.hud.color) {
+          swatch.classList.add('border-white', 'scale-110');
+          swatch.classList.remove('border-transparent');
+        } else {
+          swatch.classList.remove('border-white', 'scale-110');
+          swatch.classList.add('border-transparent');
+        }
+      });
+
+      const previewSvg = document.getElementById('previewCrosshairSvg');
+      previewSvg.style.opacity = state.hud.opacity / 100;
+      previewSvg.style.filter = `drop-shadow(0 0 6px ${state.hud.color})`;
+      previewSvg.innerHTML = buildCrosshairSVGInner(70, 70);
+
+      const globalOverlay = document.getElementById('globalCrosshairOverlay');
+      const globalSvg = document.getElementById('globalCrosshairSvg');
+      const toggleBtn = document.getElementById('btnToggleOverlay');
+
+      globalSvg.style.opacity = state.hud.opacity / 100;
+      globalSvg.style.filter = `drop-shadow(0 0 6px ${state.hud.color})`;
+      globalSvg.innerHTML = buildCrosshairSVGInner(60, 60);
+
+      if (state.hud.overlayActive) {
+        globalOverlay.classList.remove('hidden');
+        globalOverlay.classList.add('flex');
+        toggleBtn.textContent = 'DESACTIVAR EN PANTALLA';
+        toggleBtn.className = 'px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-dangerNeon text-white shadow-md shadow-dangerNeon/30 transition-all active:scale-95';
+      } else {
+        globalOverlay.classList.add('hidden');
+        globalOverlay.classList.remove('flex');
+        toggleBtn.textContent = 'ACTIVAR EN PANTALLA';
+        toggleBtn.className = 'px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-cyanNeon text-[#090A0F] shadow-md shadow-cyanNeon/30 transition-all active:scale-95';
+      }
+    }
+
+    // =========================================================================
+    // 7. PESTAÑA 4: GENERADOR DINÁMICO DE CÓDIGO KOTLIN + GITHUB ACTIONS
+    // =========================================================================
+    function getGeneratedFiles() {
+      const yMultiplier = (0.7 + (state.macros.macroY / 100) * 0.45);
+      const distY = Math.min(800, Math.round(state.macros.swipeDist * yMultiplier));
+      const speedMs = state.macros.swipeSpeed;
+      const curveFactor = ((state.macros.macroX - 50) * 0.5).toFixed(1);
+      const btnSizeDp = state.macros.btnSize;
+      const btnAlpha = (state.macros.btnOpacity / 100).toFixed(2);
+      const hudColorHex = state.hud.color.toUpperCase();
+
+      return [
+        {
+          id: 'manifest',
+          path: 'app/src/main/AndroidManifest.xml',
+          badge: 'XML',
+          code: `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <queries>
+        <package android:name="com.dts.freefireth" />
+        <package android:name="com.dts.freefiremax" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="Nebula Touch Pro"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".TouchMacroService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <service
+            android:name=".FloatingOverlayService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating_touch_overlay" />
+        </service>
+
+    </application>
+</manifest>`
+        },
+        {
+          id: 'a11y_xml',
+          path: 'app/src/main/res/xml/accessibility_service_config.xml',
+          badge: 'XML',
+          code: `<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="Servicio táctil de baja latencia Nebula Touch Pro"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="false"
+    android:notificationTimeout="50" />`
+        },
+        {
+          id: 'main_kt',
+          path: 'app/src/main/java/com/nebulatouch/pro/MainActivity.kt',
+          badge: 'KOTLIN',
+          code: `package com.nebulatouch.pro
+
+import android.app.Activity
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Gravity
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(Color.parseColor("#090A0F"))
+            setPadding(48, 48, 48, 48)
+        }
+
+        val title = TextView(this).apply {
+            text = "NEBULA TOUCH PRO"
+            textSize = 24f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.parseColor("#00E5FF"))
+            gravity = Gravity.CENTER
+        }
+
+        val specs = TextView(this).apply {
+            text = "Calibración: Y=${distY}px | Velocidad=${speedMs}ms | HUD=${hudColorHex}"
+            textSize = 13f
+            setTextColor(Color.parseColor("#94A3B8"))
+            gravity = Gravity.CENTER
+            setPadding(0, 16, 0, 40)
+        }
+
+        val btnOverlayPerm = createNeonButton("1. PERMISO SUPERPOSICIÓN", "#7C4DFF") {
+            if (!Settings.canDrawOverlays(this)) {
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:\$packageName")
+                )
+                startActivity(intent)
+            } else {
+                Toast.makeText(this, "Permiso de superposición ya activo", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        val btnA11yPerm = createNeonButton("2. ACTIVAR ACCESIBILIDAD", "#7C4DFF") {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+
+        val btnStartService = createNeonButton("3. INICIAR BOTÓN FLOTANTE", "#00E5FF", "#090A0F") {
+            if (!Settings.canDrawOverlays(this)) {
+                Toast.makeText(this, "Concede primero el permiso de superposición", Toast.LENGTH_SHORT).show()
+                return@createNeonButton
+            }
+            val serviceIntent = Intent(this, FloatingOverlayService::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent)
+            } else {
+                startService(serviceIntent)
+            }
+            Toast.makeText(this, "Overlay Nebula Iniciado", Toast.LENGTH_SHORT).show()
+        }
+
+        val btnLaunchFF = createNeonButton("4. INGRESAR A FREE FIRE", "#00E676", "#090A0F") {
+            launchFreeFireGame()
+        }
+
+        val btnStopService = createNeonButton("DETENER SERVICIO", "#FF1744") {
+            stopService(Intent(this, FloatingOverlayService::class.java))
+            Toast.makeText(this, "Overlay Detenido", Toast.LENGTH_SHORT).show()
+        }
+
+        root.addView(title)
+        root.addView(specs)
+        root.addView(btnOverlayPerm)
+        root.addView(btnA11yPerm)
+        root.addView(btnStartService)
+        root.addView(btnLaunchFF)
+        root.addView(btnStopService)
+        setContentView(root)
+    }
+
+    private fun launchFreeFireGame() {
+        val packages = listOf("com.dts.freefireth", "com.dts.freefiremax")
+        for (pkg in packages) {
+            val launchIntent = packageManager.getLaunchIntentForPackage(pkg)
+            if (launchIntent != null) {
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(launchIntent)
+                return
+            }
+        }
+        Toast.makeText(this, "Free Fire no está instalado en este dispositivo", Toast.LENGTH_LONG).show()
+    }
+
+    private fun createNeonButton(
+        label: String,
+        bgHex: String,
+        textHex: String = "#FFFFFF",
+        onClick: () -> Unit
+    ): Button {
+        return Button(this).apply {
+            text = label
+            setBackgroundColor(Color.parseColor(bgHex))
+            setTextColor(Color.parseColor(textHex))
+            typeface = Typeface.DEFAULT_BOLD
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 0, 0, 22) }
+            layoutParams = params
+            setOnClickListener { onClick() }
+        }
+    }
+}`
+        },
+        {
+          id: 'macro_service_kt',
+          path: 'app/src/main/java/com/nebulatouch/pro/TouchMacroService.kt',
+          badge: 'KOTLIN',
+          code: `package com.nebulatouch.pro
+
+import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.graphics.Path
+import android.view.accessibility.AccessibilityEvent
+
+class TouchMacroService : AccessibilityService() {
+
+    companion object {
+        var instance: TouchMacroService? = null
+
+        const val CALIBRATED_DISTANCE_Y = ${distY}f
+        const val CALIBRATED_DURATION_MS = ${speedMs}L
+        const val CURVE_OFFSET_X = ${curveFactor}f
+    }
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        instance = this
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+
+    override fun onInterrupt() {
+        instance = null
+    }
+
+    override fun onDestroy() {
+        instance = null
+        super.onDestroy()
+    }
+
+    fun executeSwipeUpMacro() {
+        val metrics = resources.displayMetrics
+        val startX = metrics.widthPixels * 0.72f
+        val startY = metrics.heightPixels * 0.76f
+        val endY = (startY - CALIBRATED_DISTANCE_Y).coerceAtLeast(80f)
+
+        val gesturePath = Path().apply {
+            moveTo(startX, startY)
+            quadTo(
+                startX + CURVE_OFFSET_X,
+                (startY + endY) / 2f,
+                startX,
+                endY
+            )
+        }
+
+        val stroke = GestureDescription.StrokeDescription(
+            gesturePath,
+            0L,
+            CALIBRATED_DURATION_MS
+        )
+
+        val gesture = GestureDescription.Builder()
+            .addStroke(stroke)
+            .build()
+
+        dispatchGesture(gesture, null, null)
+    }
+}`
+        },
+        {
+          id: 'overlay_service_kt',
+          path: 'app/src/main/java/com/nebulatouch/pro/FloatingOverlayService.kt',
+          badge: 'KOTLIN',
+          code: `package com.nebulatouch.pro
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.graphics.Color
+import android.graphics.PixelFormat
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
+import android.os.IBinder
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.view.WindowManager
+import android.widget.TextView
+import android.widget.Toast
+import kotlin.math.abs
+
+class FloatingOverlayService : Service() {
+
+    private lateinit var windowManager: WindowManager
+    private lateinit var floatingView: TextView
+
+    companion object {
+        const val BUTTON_SIZE_DP = ${btnSizeDp}
+        const val BUTTON_ALPHA = ${btnAlpha}f
+        const val ACCENT_COLOR = "${hudColorHex}"
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        startForegroundNotification()
+        setupFloatingButton()
+    }
+
+    private fun startForegroundNotification() {
+        val channelId = "nebula_touch_overlay"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId,
+                "Nebula Touch Overlay",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+        }
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, channelId)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        val notification = builder
+            .setContentTitle("Nebula Touch Pro Activo")
+            .setContentText("Macro Y: \${TouchMacroService.CALIBRATED_DISTANCE_Y.toInt()}px | \${TouchMacroService.CALIBRATED_DURATION_MS}ms")
+            .setSmallIcon(android.R.drawable.ic_menu_compass)
+            .build()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(1001, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(1001, notification)
+        }
+    }
+
+    private fun setupFloatingButton() {
+        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        val density = resources.displayMetrics.density
+        val sizePx = (BUTTON_SIZE_DP * density).toInt()
+
+        val shape = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(Color.parseColor("#CC090A0F"))
+            setStroke((2 * density).toInt(), Color.parseColor(ACCENT_COLOR))
+        }
+
+        floatingView = TextView(this).apply {
+            text = "▲"
+            textSize = 18f
+            gravity = Gravity.CENTER
+            setTextColor(Color.parseColor(ACCENT_COLOR))
+            background = shape
+            alpha = BUTTON_ALPHA
+        }
+
+        val layoutFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        } else {
+            @Suppress("DEPRECATION")
+            WindowManager.LayoutParams.TYPE_PHONE
+        }
+
+        val params = WindowManager.LayoutParams(
+            sizePx,
+            sizePx,
+            layoutFlag,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            x = 80
+            y = 400
+        }
+
+        var initialX = 0
+        var initialY = 0
+        var initialTouchX = 0f
+        var initialTouchY = 0f
+
+        floatingView.setOnTouchListener { _: View, event: MotionEvent ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    initialX = params.x
+                    initialY = params.y
+                    initialTouchX = event.rawX
+                    initialTouchY = event.rawY
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    params.x = initialX + (event.rawX - initialTouchX).toInt()
+                    params.y = initialY + (event.rawY - initialTouchY).toInt()
+                    windowManager.updateViewLayout(floatingView, params)
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    val diffX = abs(event.rawX - initialTouchX)
+                    val diffY = abs(event.rawY - initialTouchY)
+                    if (diffX < 12 && diffY < 12) {
+                        val macroService = TouchMacroService.instance
+                        if (macroService != null) {
+                            macroService.executeSwipeUpMacro()
+                        } else {
+                            Toast.makeText(
+                                this,
+                                "Activa Nebula Touch Pro en Accesibilidad",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+
+        windowManager.addView(floatingView, params)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::floatingView.isInitialized) {
+            windowManager.removeView(floatingView)
+        }
+    }
+}`
+        },
+        {
+          id: 'gradle_kts',
+          path: 'app/build.gradle.kts',
+          badge: 'GRADLE',
+          code: `plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.nebulatouch.pro"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.nebulatouch.pro"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "4.4-PRO"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+}`
+        },
+        {
+          id: 'gh_actions',
+          path: '.github/workflows/build-apk.yml',
+          badge: 'YAML',
+          code: `name: Compilar Nebula Touch Pro APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Dar permisos de ejecución a Gradle
+        run: chmod +x ./gradlew
+
+      - name: Compilar APK Debug
+        run: ./gradlew assembleDebug
+
+      - name: Subir app-debug.apk a Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NebulaTouchPro-APK
+          path: app/build/outputs/apk/debug/app-debug.apk`
+        }
+      ];
+    }
+
+    function renderExportFiles() {
+      const container = document.getElementById('codeFilesContainer');
+      const summary = document.getElementById('summaryExportParams');
+      const yMultiplier = (0.7 + (state.macros.macroY / 100) * 0.45);
+      const effectiveDist = Math.min(800, Math.round(state.macros.swipeDist * yMultiplier));
+
+      if (summary) {
+        summary.textContent = `Y: ${effectiveDist}px | ${state.macros.swipeSpeed}ms | Botón: ${state.macros.btnSize}px`;
+      }
+      if (!container) return;
+
+      const files = getGeneratedFiles();
+      container.innerHTML = '';
+
+      files.forEach((file, idx) => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl overflow-hidden';
+        card.innerHTML = `
+          <div class="px-3.5 py-2.5 bg-[#090A0F]/90 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-violetNeon/20 text-violetNeon border border-violetNeon/40 font-mono text-[10px] font-bold shrink-0">${idx + 1}. ${file.badge}</span>
+              <span class="font-mono text-[11px] text-slate-200 truncate">${file.path}</span>
+            </div>
+            <button data-file-idx="${idx}" class="copy-code-btn shrink-0 px-2.5 py-1 rounded-lg bg-cyanNeon/15 hover:bg-cyanNeon hover:text-[#090A0F] text-cyanNeon border border-cyanNeon/40 font-mono text-[11px] font-bold transition-all active:scale-95">
+              Copiar código
+            </button>
+          </div>
+          <pre class="p-3.5 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-60 leading-relaxed bg-[#06070B]"><code>${escapeHtml(file.code)}</code></pre>
+        `;
+        container.appendChild(card);
+      });
+
+      document.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = parseInt(btn.dataset.fileIdx, 10);
+          const fileObj = getGeneratedFiles()[index];
+          copyToClipboard(fileObj.code, `Copiado: ${fileObj.path.split('/').pop()}`);
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initPWA();
+      document.getElementById('screenWidthInput').value = state.screenWidth;
+      buildSensitivitySliders();
+      updateProfileButtonsUI();
+      updateEngineUI();
+      calculateDPI(false);
+      initMacroBindings();
+      initHudBindings();
+      renderExportFiles();
+    });
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('tab-macros').classList.contains('active')) {
+        resizeTouchCanvas();
+        clampFloatingButtonInsideWrapper();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
